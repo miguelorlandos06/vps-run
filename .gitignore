@@ -1,0 +1,11 @@
+.ssh/
+.config/
+.termux/
+.bash_history
+.netrc
+.git-credentials
+.env
+*.pem
+*.key
+id_rsa*
+id_ed25519*
