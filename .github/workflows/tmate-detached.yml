@@ -1,23 +1,26 @@
 name: Debug con tmate (Detached)
-on: workflow_dispatch
+on:
+  workflow_dispatch:
+
 jobs:
   debug-session:
     runs-on: ubuntu-latest
-    timeout-minutes: 360   # 6h máx del job (límite duro de GitHub)
+    timeout-minutes: 360
     steps:
       - uses: actions/checkout@v4
       - name: Iniciar sesión tmate en segundo plano
         id: tmate
         uses: mxschmitt/action-tmate@v3
+        timeout-minutes: 350
         with:
           detached: true
-          limit-access-to-actor: true
-          timeout-minutes: 350
+          limit-access-to-actor: false
+          connect-timeout-seconds: 600
       - name: Mostrar datos de conexión
         run: |
           echo "=== SSH COMMAND ==="
           echo "${{ steps.tmate.outputs.ssh-command }}"
           echo "=== WEB URL ==="
           echo "${{ steps.tmate.outputs.web-url }}"
-      - name: Mantener el runner vivo mientras dure la sesión
-        run: sleep 20700   # ~5h45m, deja margen antes del corte de 6h
+      - name: Mantener el runner vivo
+        run: sleep 20700
